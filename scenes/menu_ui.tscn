@@ -3,8 +3,6 @@
 [ext_resource type="Script" uid="uid://f8ttss6k1dr8" path="res://scenes/menu_ui.gd" id="1_b5e6c"]
 [ext_resource type="Texture2D" uid="uid://eg1mt1unmiu4" path="res://assetes/Button_s.png" id="2_tner2"]
 
-[sub_resource type="ImageTexture" id="ImageTexture_hr55n"]
-
 [node name="root" type="CanvasLayer" unique_id=1324243529]
 script = ExtResource("1_b5e6c")
 
@@ -26,21 +24,6 @@ horizontal_scroll_mode = 2
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/FoldableContainer/ScrollContainer" unique_id=1107473473]
 layout_mode = 2
 
-[node name="Block1" type="Button" parent="Control/FoldableContainer/ScrollContainer/HBoxContainer" unique_id=862359651]
-layout_mode = 2
-offset_transform_enabled = true
-offset_transform_visual_only = false
-theme_override_colors/font_color = Color(0.3, 0.3, 0.3, 1)
-theme_override_colors/font_focus_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
-theme_override_colors/font_hover_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
-theme_override_colors/icon_pressed_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
-theme_override_font_sizes/font_size = 26
-toggle_mode = true
-text = "Block"
-icon = SubResource("ImageTexture_hr55n")
-flat = true
-icon_alignment = 1
-
 [node name="Block2" type="Button" parent="Control/FoldableContainer/ScrollContainer/HBoxContainer" unique_id=2052502343]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3, 0.3, 0.3, 1)
@@ -54,7 +37,7 @@ icon = ExtResource("2_tner2")
 flat = true
 icon_alignment = 1
 
-[node name="Diode3" type="Button" parent="Control/FoldableContainer/ScrollContainer/HBoxContainer" unique_id=1438153888]
+[node name="Block3" type="Button" parent="Control/FoldableContainer/ScrollContainer/HBoxContainer" unique_id=1209775188]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.3, 0.3, 0.3, 1)
 theme_override_colors/font_focus_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
@@ -62,10 +45,38 @@ theme_override_colors/font_hover_color = Color(0.3019608, 0.3019608, 0.3019608, 
 theme_override_colors/icon_pressed_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
 theme_override_font_sizes/font_size = 26
 toggle_mode = true
-text = "Block"
+text = "Base"
 icon = ExtResource("2_tner2")
 flat = true
 icon_alignment = 1
 
-[connection signal="button_down" from="Control/FoldableContainer/ScrollContainer/HBoxContainer/Block1" to="." method="_on_block_button_down" binds= ["Block1"]]
+[node name="Block4" type="Button" parent="Control/FoldableContainer/ScrollContainer/HBoxContainer" unique_id=563443833]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.3, 0.3, 1)
+theme_override_colors/font_focus_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
+theme_override_colors/font_hover_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
+theme_override_colors/icon_pressed_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
+theme_override_font_sizes/font_size = 26
+toggle_mode = true
+text = "Panel"
+icon = ExtResource("2_tner2")
+flat = true
+icon_alignment = 1
+
+[node name="Block5" type="Button" parent="Control/FoldableContainer/ScrollContainer/HBoxContainer" unique_id=203145750]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.3, 0.3, 1)
+theme_override_colors/font_focus_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
+theme_override_colors/font_hover_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
+theme_override_colors/icon_pressed_color = Color(0.3019608, 0.3019608, 0.3019608, 1)
+theme_override_font_sizes/font_size = 26
+toggle_mode = true
+text = "Plate"
+icon = ExtResource("2_tner2")
+flat = true
+icon_alignment = 1
+
 [connection signal="button_down" from="Control/FoldableContainer/ScrollContainer/HBoxContainer/Block2" to="." method="_on_block_button_down" binds= ["Block2"]]
+[connection signal="button_down" from="Control/FoldableContainer/ScrollContainer/HBoxContainer/Block3" to="." method="_on_block_button_down" binds= ["Base"]]
+[connection signal="button_down" from="Control/FoldableContainer/ScrollContainer/HBoxContainer/Block4" to="." method="_on_block_button_down" binds= ["Panel"]]
+[connection signal="button_down" from="Control/FoldableContainer/ScrollContainer/HBoxContainer/Block5" to="." method="_on_block_button_down" binds= ["Plate"]]

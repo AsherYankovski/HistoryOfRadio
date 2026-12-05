@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" uid="uid://by3lo3iof8v1w" path="res://scenes/camera_3d.gd" id="1_qxqdo"]
 [ext_resource type="PackedScene" uid="uid://dohy3n3dfm76o" path="res://scenes/test3d.tscn" id="3_svhal"]
+[ext_resource type="PackedScene" uid="uid://by80rhicehc2j" path="res://scenes/base.tscn" id="4_bxu7f"]
 [ext_resource type="PackedScene" uid="uid://b7ly75li1nwi2" path="res://scenes/menu_ui.tscn" id="4_svhal"]
+[ext_resource type="PackedScene" uid="uid://bvtg2ppcc6udn" path="res://scenes/panel.tscn" id="5_6devi"]
+[ext_resource type="PackedScene" uid="uid://hiqxp1cxb6v5" path="res://scenes/plate.tscn" id="6_fmb8q"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_570bx"]
 
@@ -71,4 +74,4 @@ shape = SubResource("BoxShape3D_rj2sv")
 [node name="menu_ui" parent="." unique_id=1324243529 instance=ExtResource("4_svhal")]
 
 [node name="ResourcePreloader" type="ResourcePreloader" parent="." unique_id=1556930796]
-resources = [PackedStringArray("Block2"), [ExtResource("3_svhal")]]
+resources = [PackedStringArray("Base", "Block2", "Panel", "Plate"), [ExtResource("4_bxu7f"), ExtResource("3_svhal"), ExtResource("5_6devi"), ExtResource("6_fmb8q")]]

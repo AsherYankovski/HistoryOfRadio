@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://c7i0jaui6dy05"
-path="res://.godot/imported/test.blend-4bdaea76c2f65fe3e1c8095201ee350c.scn"
+uid="uid://8m8brbnxi66u"
+path="res://.godot/imported/Radio.blend-47232578da615c78d30f23f172c3380c.scn"
 
 [deps]
 
-source_file="res://scenes/test.blend"
-dest_files=["res://.godot/imported/test.blend-4bdaea76c2f65fe3e1c8095201ee350c.scn"]
+source_file="res://assetes/Radio.blend"
+dest_files=["res://.godot/imported/Radio.blend-47232578da615c78d30f23f172c3380c.scn"]
 
 [params]
 
@@ -46,7 +46,7 @@ blender/nodes/punctual_lights=true
 blender/nodes/cameras=true
 blender/nodes/custom_properties=true
 blender/nodes/modifiers=1
-blender/meshes/vertex_colors=2
+blender/meshes/vertex_colors=1
 blender/meshes/uvs=true
 blender/meshes/normals=true
 blender/meshes/export_geometry_nodes_instances=false
@@ -60,4 +60,4 @@ blender/animation/limit_playback=true
 blender/animation/always_sample=true
 blender/animation/group_tracks=true
 gltf/naming_version=2
-gltf/texture_map_mode=0
+gltf/texture_map_mode=1

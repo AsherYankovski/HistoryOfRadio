@@ -101,7 +101,7 @@ shadow_mesh = SubResource("ArrayMesh_7yffs")
 [sub_resource type="BoxShape3D" id="BoxShape3D_gwgu8"]
 size = Vector3(2.1307983, 2.1749268, 2.1875)
 
-[node name="test3d" type="CharacterBody3D" unique_id=901770801]
+[node name="Block2" type="CharacterBody3D" unique_id=901770801]
 collision_layer = 2
 script = ExtResource("1_x6yiw")
 

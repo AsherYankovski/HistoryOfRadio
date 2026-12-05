@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cic37u18dibrv"]
+
+[ext_resource type="PackedScene" uid="uid://hiqxp1cxb6v5" path="res://scenes/plate.tscn" id="1_ldjbc"]
+[ext_resource type="PackedScene" uid="uid://bvtg2ppcc6udn" path="res://scenes/panel.tscn" id="2_7h80l"]
+[ext_resource type="PackedScene" uid="uid://by80rhicehc2j" path="res://scenes/base.tscn" id="3_4b7o3"]
+
+[node name="Radio" type="Node3D" unique_id=1167355799]
+
+[node name="Plate" parent="." unique_id=1535576948 instance=ExtResource("1_ldjbc")]
+transform = Transform3D(1, 0, 0, 0, -1, -8.742278e-08, 0, 8.742278e-08, -1, 0.47, 0.065, 0)
+
+[node name="Panel" parent="." unique_id=1023764406 instance=ExtResource("2_7h80l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95, 0, 0)
+
+[node name="Base" parent="." unique_id=1149501910 instance=ExtResource("3_4b7o3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 0)
