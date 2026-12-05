@@ -1,6 +1,63 @@
 [gd_scene format=3 uid="uid://c31qco33vtxtv"]
 
+[ext_resource type="Script" uid="uid://bnfjv3brlxobq" path="res://scenes/menu_panel.gd" id="1_vjb58"]
 [ext_resource type="Texture2D" uid="uid://dsc5dfutj4pe1" path="res://assetes/Cross.png" id="2_vjb58"]
+[ext_resource type="Script" uid="uid://c8wbd7f35livy" path="res://scenes/options.gd" id="3_con2f"]
+[ext_resource type="Script" uid="uid://dj30s3qmh1w0x" path="res://scenes/hotkeys.gd" id="4_mhnvy"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3eks"]
+bg_color = Color(0.9411765, 0.8235294, 0.15294118, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.4, 0.9411765, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v86rl"]
+bg_color = Color(0.7816919, 0.6820962, 0.11772015, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.3279779, 0.7816919, 0.11772015, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_70i5f"]
+bg_color = Color(0.857419, 0.7488091, 0.13335265, 1)
+border_width_left = 4
+border_width_top = 2
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.36264038, 0.857419, 0.13335265, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ytvr"]
+bg_color = Color(0.9411765, 0.8235294, 0.15294118, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.9411765, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rvnxw"]
+bg_color = Color(0.15294118, 0.6509804, 0.9411765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yipa8"]
+bg_color = Color(0.9411765, 0.15294118, 0.4, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vjb58"]
 bg_color = Color(0.9411765, 0.8235294, 0.15294118, 1)
@@ -38,26 +95,8 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4ytvr"]
-bg_color = Color(0.9411765, 0.8235294, 0.15294118, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.4, 0.9411765, 0.15294118, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rvnxw"]
-bg_color = Color(0.15294118, 0.6509804, 0.9411765, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yipa8"]
-bg_color = Color(0.9411765, 0.15294118, 0.4, 1)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_siwmb"]
-bg_color = Color(0.9411765, 0.8235294, 0.15294118, 1)
+bg_color = Color(0.94, 0.82156, 0.15040003, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
@@ -68,37 +107,25 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3eks"]
-bg_color = Color(0.7816919, 0.6820962, 0.11772015, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13sgg"]
+bg_color = Color(0.54, 0.47196004, 0.08640002, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.5825006, 0.11772015, 0.7816919, 1)
+border_color = Color(0.40392014, 0.08640002, 0.54, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v86rl"]
-bg_color = Color(0.857419, 0.7488091, 0.13335265, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i6lef"]
+bg_color = Color(0.74, 0.64676005, 0.11840002, 1)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3
 border_width_bottom = 3
-border_color = Color(0.6401993, 0.13335265, 0.857419, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqeox"]
-bg_color = Color(0.9411765, 0.8235294, 0.15294118, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.7058824, 0.15294118, 0.9411765, 1)
+border_color = Color(0.5535202, 0.11840002, 0.74, 1)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
@@ -115,39 +142,8 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_pivot_ratio = Vector2(0, 0.5)
 mouse_filter = 2
 
-[node name="Menu button" type="Button" parent="." unique_id=188958008]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_top = 20.0
-offset_right = -20.0
-grow_horizontal = 0
-pivot_offset_ratio = Vector2(1, 0)
-theme_override_colors/font_color = Color(0.7058824, 0.15294118, 0.9411765, 1)
-theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
-theme_override_colors/icon_pressed_color = Color(0.83214575, 0.83214575, 0.83214575, 1)
-theme_override_colors/icon_hover_color = Color(0.9124393, 0.9124393, 0.9124393, 1)
-theme_override_font_sizes/font_size = 60
-theme_override_styles/normal = SubResource("StyleBoxFlat_vjb58")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_con2f")
-theme_override_styles/hover = SubResource("StyleBoxFlat_mhnvy")
-theme_override_styles/focus = SubResource("StyleBoxFlat_4ytvr")
-text = "Menu"
-
-[node name="Menu panel" type="Panel" parent="." unique_id=1049247142]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.35
-anchor_top = 0.1
-anchor_right = 0.65
-anchor_bottom = 0.9
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_rvnxw")
-
-[node name="Control" type="Control" parent="Menu panel" unique_id=866044622]
+[node name="Mask" type="Control" parent="." unique_id=866044622]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -161,6 +157,39 @@ offset_bottom = 450.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
+mouse_force_pass_scroll_events = false
+
+[node name="Menu button" type="Button" parent="." unique_id=188958008]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_top = 20.0
+offset_right = -20.0
+grow_horizontal = 0
+pivot_offset_ratio = Vector2(1, 0)
+theme_override_colors/font_color = Color(0.7058824, 0.15294118, 0.9411765, 1)
+theme_override_colors/font_pressed_color = Color(0.40392014, 0.08640002, 0.54, 1)
+theme_override_colors/font_hover_color = Color(0.5535202, 0.11840002, 0.74, 1)
+theme_override_font_sizes/font_size = 60
+theme_override_styles/normal = SubResource("StyleBoxFlat_g3eks")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_v86rl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_70i5f")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4ytvr")
+text = "Menu"
+
+[node name="Menu panel" type="Panel" parent="." unique_id=1049247142]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.35
+anchor_top = 0.1
+anchor_right = 0.65
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rvnxw")
+script = ExtResource("1_vjb58")
 
 [node name="Label" type="Label" parent="Menu panel" unique_id=637390218]
 layout_mode = 1
@@ -194,7 +223,7 @@ icon = ExtResource("2_vjb58")
 autowrap_mode = 2
 autowrap_trim_flags = 192
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Menu panel" unique_id=907502918]
+[node name="Buttons" type="VBoxContainer" parent="Menu panel" unique_id=907502918]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.1
@@ -208,55 +237,225 @@ mouse_filter = 2
 theme_override_constants/separation = 54
 alignment = 1
 
-[node name="Resume" type="Button" parent="Menu panel/VBoxContainer" unique_id=1830130029]
+[node name="Resume" type="Button" parent="Menu panel/Buttons" unique_id=1830130029]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.7058824, 0.15294118, 0.9411765, 1)
-theme_override_colors/font_focus_color = Color(0.7058824, 0.15294118, 0.9411765, 1)
-theme_override_colors/font_pressed_color = Color(0.5825006, 0.11772015, 0.7816919, 1)
-theme_override_colors/font_hover_color = Color(0.6401993, 0.13335265, 0.857419, 1)
+theme_override_colors/font_color = Color(0.6929368, 0.15980001, 0.94, 1)
+theme_override_colors/font_focus_color = Color(0.5535202, 0.11840002, 0.74, 1)
+theme_override_colors/font_pressed_color = Color(0.40392014, 0.08640002, 0.54, 1)
+theme_override_colors/font_hover_color = Color(0.5535202, 0.11840002, 0.74, 1)
 theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxFlat_siwmb")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_g3eks")
-theme_override_styles/hover = SubResource("StyleBoxFlat_v86rl")
-theme_override_styles/focus = SubResource("StyleBoxFlat_yqeox")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_13sgg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
 text = "Resume"
 
-[node name="Options" type="Button" parent="Menu panel/VBoxContainer" unique_id=1559562261]
+[node name="Options" type="Button" parent="Menu panel/Buttons" unique_id=1055167382]
 layout_mode = 2
 size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.7058824, 0.15294118, 0.9411765, 1)
-theme_override_colors/font_focus_color = Color(0.7058824, 0.15294118, 0.9411765, 1)
-theme_override_colors/font_pressed_color = Color(0.5825006, 0.11772015, 0.7816919, 1)
-theme_override_colors/font_hover_color = Color(0.6401993, 0.13335265, 0.857419, 1)
+theme_override_colors/font_color = Color(0.6929368, 0.15980001, 0.94, 1)
+theme_override_colors/font_focus_color = Color(0.5535202, 0.11840002, 0.74, 1)
+theme_override_colors/font_pressed_color = Color(0.40392014, 0.08640002, 0.54, 1)
+theme_override_colors/font_hover_color = Color(0.5535202, 0.11840002, 0.74, 1)
 theme_override_font_sizes/font_size = 56
 theme_override_styles/normal = SubResource("StyleBoxFlat_siwmb")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_g3eks")
-theme_override_styles/hover = SubResource("StyleBoxFlat_v86rl")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_13sgg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
+text = "Options
+"
+
+[node name="Hotkeys" type="Button" parent="Menu panel/Buttons" unique_id=285247359]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.6929368, 0.15980001, 0.94, 1)
+theme_override_colors/font_focus_color = Color(0.5535202, 0.11840002, 0.74, 1)
+theme_override_colors/font_pressed_color = Color(0.40392014, 0.08640002, 0.54, 1)
+theme_override_colors/font_hover_color = Color(0.5535202, 0.11840002, 0.74, 1)
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxFlat_siwmb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_13sgg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
+text = "Hotkeys
+"
+
+[node name="Quit" type="Button" parent="Menu panel/Buttons" unique_id=1499102219]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.6929368, 0.15980001, 0.94, 1)
+theme_override_colors/font_focus_color = Color(0.5535202, 0.11840002, 0.74, 1)
+theme_override_colors/font_pressed_color = Color(0.40392014, 0.08640002, 0.54, 1)
+theme_override_colors/font_hover_color = Color(0.5535202, 0.11840002, 0.74, 1)
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxFlat_siwmb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_13sgg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
+text = "Quit"
+
+[node name="Options" type="Panel" parent="." unique_id=388803739]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.1
+anchor_right = 0.85
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rvnxw")
+script = ExtResource("3_con2f")
+
+[node name="Label" type="Label" parent="Options" unique_id=932025554]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.1
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.4, 0.9411765, 0.15294118, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_yipa8")
 text = "Options"
 
-[node name="Hotkeys" type="Button" parent="Menu panel/VBoxContainer" unique_id=475530336]
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.7058824, 0.15294118, 0.9411765, 1)
-theme_override_colors/font_focus_color = Color(0.7058824, 0.15294118, 0.9411765, 1)
-theme_override_colors/font_pressed_color = Color(0.5825006, 0.11772015, 0.7816919, 1)
-theme_override_colors/font_hover_color = Color(0.6401993, 0.13335265, 0.857419, 1)
-theme_override_font_sizes/font_size = 56
-theme_override_styles/normal = SubResource("StyleBoxFlat_siwmb")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_g3eks")
-theme_override_styles/hover = SubResource("StyleBoxFlat_v86rl")
-text = "Hotkeys"
+[node name="Cross" type="Button" parent="Options" unique_id=1395930923]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.05
+anchor_right = 1.0
+anchor_bottom = 0.05
+offset_right = -5.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(1, 0.5)
+theme_override_colors/icon_pressed_color = Color(0.83214575, 0.83214575, 0.83214575, 1)
+theme_override_colors/icon_hover_color = Color(0.9124393, 0.9124393, 0.9124393, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_vjb58")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_con2f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhnvy")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4ytvr")
+icon = ExtResource("2_vjb58")
+autowrap_mode = 2
+autowrap_trim_flags = 192
 
-[node name="Quit" type="Button" parent="Menu panel/VBoxContainer" unique_id=311164820]
+[node name="ScrollContainer" type="ScrollContainer" parent="Options" unique_id=1911547136]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.15
+anchor_right = 0.95
+anchor_bottom = 0.95
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+accessibility_region = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="Parameters" type="VBoxContainer" parent="Options/ScrollContainer" unique_id=1887187671]
 layout_mode = 2
-size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.7058824, 0.15294118, 0.9411765, 1)
-theme_override_colors/font_focus_color = Color(0.7058824, 0.15294118, 0.9411765, 1)
-theme_override_colors/font_pressed_color = Color(0.5825006, 0.11772015, 0.7816919, 1)
-theme_override_colors/font_hover_color = Color(0.6401993, 0.13335265, 0.857419, 1)
-theme_override_font_sizes/font_size = 56
-theme_override_styles/normal = SubResource("StyleBoxFlat_siwmb")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_g3eks")
-theme_override_styles/hover = SubResource("StyleBoxFlat_v86rl")
-text = "Quit"
+
+[node name="Container" type="Control" parent="Options/ScrollContainer/Parameters" unique_id=198246586]
+layout_mode = 2
+
+[node name="ItemList" type="ItemList" parent="Options/ScrollContainer/Parameters/Container" unique_id=1004516190]
+layout_mode = 0
+offset_top = 4.0
+offset_bottom = 4.0
+
+[node name="Label" type="Label" parent="Options/ScrollContainer/Parameters/Container" unique_id=1459197201]
+layout_mode = 0
+offset_top = -27.0
+offset_right = 1.0
+offset_bottom = -4.0
+
+[node name="Hotkeys" type="Panel" parent="." unique_id=140420181]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.1
+anchor_right = 0.85
+anchor_bottom = 0.9
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rvnxw")
+script = ExtResource("4_mhnvy")
+
+[node name="Label" type="Label" parent="Hotkeys" unique_id=609655106]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.1
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.4, 0.9411765, 0.15294118, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_yipa8")
+text = "Options"
+
+[node name="Cross" type="Button" parent="Hotkeys" unique_id=1909036763]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.05
+anchor_right = 1.0
+anchor_bottom = 0.05
+offset_right = -5.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(1, 0.5)
+theme_override_colors/icon_pressed_color = Color(0.83214575, 0.83214575, 0.83214575, 1)
+theme_override_colors/icon_hover_color = Color(0.9124393, 0.9124393, 0.9124393, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_vjb58")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_con2f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhnvy")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4ytvr")
+icon = ExtResource("2_vjb58")
+autowrap_mode = 2
+autowrap_trim_flags = 192
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Hotkeys" unique_id=988356775]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.15
+anchor_right = 0.95
+anchor_bottom = 0.95
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+accessibility_region = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="Parameters" type="VBoxContainer" parent="Hotkeys/ScrollContainer" unique_id=749966463]
+layout_mode = 2
+
+[node name="Container" type="Control" parent="Hotkeys/ScrollContainer/Parameters" unique_id=1535910762]
+layout_mode = 2
+
+[node name="ItemList" type="ItemList" parent="Hotkeys/ScrollContainer/Parameters/Container" unique_id=1051393049]
+layout_mode = 0
+offset_top = 4.0
+offset_bottom = 4.0
+
+[node name="Label" type="Label" parent="Hotkeys/ScrollContainer/Parameters/Container" unique_id=1187573114]
+layout_mode = 0
+offset_top = -27.0
+offset_right = 1.0
+offset_bottom = -4.0
+
+[connection signal="pressed" from="Menu button" to="Menu panel" method="_enter_menu"]
+[connection signal="pressed" from="Menu panel/Cross" to="Menu panel" method="_exit_menu"]
+[connection signal="pressed" from="Menu panel/Buttons/Resume" to="Menu panel" method="_exit_menu"]
+[connection signal="pressed" from="Menu panel/Buttons/Options" to="Menu panel" method="_open_options"]
+[connection signal="pressed" from="Menu panel/Buttons/Hotkeys" to="Menu panel" method="_open_hotckeys"]
+[connection signal="pressed" from="Menu panel/Buttons/Quit" to="Menu panel" method="_quit"]
+[connection signal="pressed" from="Options/Cross" to="Options" method="_exit_options"]
+[connection signal="pressed" from="Hotkeys/Cross" to="Hotkeys" method="_exit_hotkeys"]
