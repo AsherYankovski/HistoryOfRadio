@@ -14,6 +14,10 @@ func _process(_delta: float) -> void:
 		if Input.is_action_just_pressed("LClick"):
 			hold_element = 0
 			get_node("Button").button_pressed = 0
+		if Input.is_action_just_released("RClick"):
+			hold_element = 0
+			remove_child(holded_element)
+			get_node("Button").button_pressed = 0
 
 
 # Функция обработки нажатия на кнопку
