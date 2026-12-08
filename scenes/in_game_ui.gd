@@ -4,7 +4,7 @@ var hold_element: bool = 0 # Переменная, показывающая по
 var holded_element: Node2D # Подобраный элемент
 var n: int = 0 # Заменить на вменяемое имя для числа компонентов
 @export var grid_step: int = 16 # Шаг сетки в пикселях
-@onready var DB: ResourcePreloader = get_node("Preloader") # Подгрузка внешнего хранилища ресурсов в переменную
+@onready var Preloader: ResourcePreloader = get_node("Preloader") # Подгрузка внешнего хранилища ресурсов в переменную
 
 
 func _process(_delta: float) -> void:
@@ -25,7 +25,7 @@ func _on_button_toggled(toggled_on: bool) -> void:
 	# Если кнопка была нажата
 	if toggled_on:
 		# Создание компонента и добавление его в дерево
-		var element_resource: Resource = DB.get_resource("element")
+		var element_resource: Resource = Preloader.get_resource("element")
 		var element_name: String = get_node("Button/Name").text
 		var element: Node2D = create_element(element_resource,element_name,str(n))
 		add_child(element)

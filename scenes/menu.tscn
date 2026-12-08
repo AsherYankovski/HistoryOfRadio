@@ -3,7 +3,10 @@
 [ext_resource type="Script" uid="uid://bnfjv3brlxobq" path="res://scenes/menu_panel.gd" id="1_vjb58"]
 [ext_resource type="Texture2D" uid="uid://dsc5dfutj4pe1" path="res://assetes/Cross.png" id="2_vjb58"]
 [ext_resource type="Script" uid="uid://c8wbd7f35livy" path="res://scenes/options.gd" id="3_con2f"]
+[ext_resource type="Script" uid="uid://id7yx8llnrqq" path="res://scenes/resolutions.gd" id="4_4ytvr"]
 [ext_resource type="Script" uid="uid://dj30s3qmh1w0x" path="res://scenes/hotkeys.gd" id="4_mhnvy"]
+[ext_resource type="Script" uid="uid://d1ftmr0pmld1b" path="res://scenes/window_modes.gd" id="5_g3eks"]
+[ext_resource type="Script" uid="uid://bu71rgerumsdc" path="res://scenes/languages.gd" id="6_v86rl"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3eks"]
 bg_color = Color(0.9411765, 0.8235294, 0.15294118, 1)
@@ -159,7 +162,7 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_force_pass_scroll_events = false
 
-[node name="Menu button" type="Button" parent="." unique_id=188958008]
+[node name="MenuButton" type="Button" parent="." unique_id=188958008]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -178,7 +181,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_70i5f")
 theme_override_styles/focus = SubResource("StyleBoxFlat_4ytvr")
 text = "Menu"
 
-[node name="Menu panel" type="Panel" parent="." unique_id=1049247142]
+[node name="MenuPanel" type="Panel" parent="." unique_id=1049247142]
 visible = false
 layout_mode = 1
 anchors_preset = -1
@@ -191,7 +194,7 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rvnxw")
 script = ExtResource("1_vjb58")
 
-[node name="Label" type="Label" parent="Menu panel" unique_id=637390218]
+[node name="Label" type="Label" parent="MenuPanel" unique_id=637390218]
 layout_mode = 1
 anchors_preset = -1
 anchor_right = 1.0
@@ -202,7 +205,7 @@ theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_yipa8")
 text = "Menu"
 
-[node name="Cross" type="Button" parent="Menu panel" unique_id=352062250]
+[node name="Cross" type="Button" parent="MenuPanel" unique_id=352062250]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 1.0
@@ -223,7 +226,7 @@ icon = ExtResource("2_vjb58")
 autowrap_mode = 2
 autowrap_trim_flags = 192
 
-[node name="Buttons" type="VBoxContainer" parent="Menu panel" unique_id=907502918]
+[node name="Buttons" type="VBoxContainer" parent="MenuPanel" unique_id=907502918]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.1
@@ -237,7 +240,7 @@ mouse_filter = 2
 theme_override_constants/separation = 54
 alignment = 1
 
-[node name="Resume" type="Button" parent="Menu panel/Buttons" unique_id=1830130029]
+[node name="Resume" type="Button" parent="MenuPanel/Buttons" unique_id=1830130029]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.6929368, 0.15980001, 0.94, 1)
@@ -250,7 +253,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_13sgg")
 theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
 text = "Resume"
 
-[node name="Options" type="Button" parent="Menu panel/Buttons" unique_id=1055167382]
+[node name="Options" type="Button" parent="MenuPanel/Buttons" unique_id=1055167382]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.6929368, 0.15980001, 0.94, 1)
@@ -264,7 +267,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
 text = "Options
 "
 
-[node name="Hotkeys" type="Button" parent="Menu panel/Buttons" unique_id=285247359]
+[node name="Hotkeys" type="Button" parent="MenuPanel/Buttons" unique_id=285247359]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.6929368, 0.15980001, 0.94, 1)
@@ -278,7 +281,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
 text = "Hotkeys
 "
 
-[node name="Quit" type="Button" parent="Menu panel/Buttons" unique_id=1499102219]
+[node name="Quit" type="Button" parent="MenuPanel/Buttons" unique_id=1499102219]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.6929368, 0.15980001, 0.94, 1)
@@ -292,7 +295,6 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
 text = "Quit"
 
 [node name="Options" type="Panel" parent="." unique_id=388803739]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.15
@@ -337,6 +339,7 @@ autowrap_mode = 2
 autowrap_trim_flags = 192
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Options" unique_id=1911547136]
+clip_contents = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.05
@@ -356,20 +359,98 @@ vertical_scroll_mode = 2
 
 [node name="Parameters" type="VBoxContainer" parent="Options/ScrollContainer" unique_id=1887187671]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 40
 
-[node name="Container" type="Control" parent="Options/ScrollContainer/Parameters" unique_id=198246586]
+[node name="Resolution" type="MarginContainer" parent="Options/ScrollContainer/Parameters" unique_id=1018532317]
 layout_mode = 2
+theme_override_constants/margin_right = 15
 
-[node name="ItemList" type="ItemList" parent="Options/ScrollContainer/Parameters/Container" unique_id=1004516190]
-layout_mode = 0
-offset_top = 4.0
-offset_bottom = 4.0
+[node name="Label" type="Label" parent="Options/ScrollContainer/Parameters/Resolution" unique_id=1459197201]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 40
+text = "Resolution"
+vertical_alignment = 1
 
-[node name="Label" type="Label" parent="Options/ScrollContainer/Parameters/Container" unique_id=1459197201]
-layout_mode = 0
-offset_top = -27.0
-offset_right = 1.0
-offset_bottom = -4.0
+[node name="MenuBar" type="MenuBar" parent="Options/ScrollContainer/Parameters/Resolution" unique_id=816673193]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 40
+start_index = 0
+language = "en"
+
+[node name="Resolutions" type="PopupMenu" parent="Options/ScrollContainer/Parameters/Resolution/MenuBar" unique_id=1103297705]
+oversampling_override = 1.0
+size = Vector2i(168, 448)
+theme_override_font_sizes/font_size = 25
+allow_search = false
+script = ExtResource("4_4ytvr")
+
+[node name="Window mode" type="MarginContainer" parent="Options/ScrollContainer/Parameters" unique_id=1657192477]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/margin_right = 15
+
+[node name="Label" type="Label" parent="Options/ScrollContainer/Parameters/Window mode" unique_id=1769651505]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 40
+text = "Windowed"
+vertical_alignment = 1
+
+[node name="MenuBar" type="MenuBar" parent="Options/ScrollContainer/Parameters/Window mode" unique_id=2006657177]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 40
+start_index = 0
+language = "en"
+
+[node name="Window modes" type="PopupMenu" parent="Options/ScrollContainer/Parameters/Window mode/MenuBar" unique_id=585685601]
+oversampling_override = 1.0
+size = Vector2i(168, 448)
+theme_override_font_sizes/font_size = 25
+allow_search = false
+item_count = 3
+item_0/text = "Windowed"
+item_0/id = 0
+item_1/text = "Borderless"
+item_1/id = 1
+item_2/text = "Fullscreen"
+item_2/id = 2
+script = ExtResource("5_g3eks")
+
+[node name="Language" type="MarginContainer" parent="Options/ScrollContainer/Parameters" unique_id=573112911]
+layout_mode = 2
+theme_override_constants/margin_right = 15
+
+[node name="Label" type="Label" parent="Options/ScrollContainer/Parameters/Language" unique_id=1463539932]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 40
+text = "Language"
+vertical_alignment = 1
+
+[node name="MenuBar" type="MenuBar" parent="Options/ScrollContainer/Parameters/Language" unique_id=529240194]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 40
+start_index = 0
+language = "en"
+
+[node name="Languages" type="PopupMenu" parent="Options/ScrollContainer/Parameters/Language/MenuBar" unique_id=1150463969]
+oversampling_override = 1.0
+size = Vector2i(168, 448)
+theme_override_font_sizes/font_size = 25
+allow_search = false
+item_count = 2
+item_0/text = "English"
+item_0/checked = true
+item_0/id = 0
+item_1/text = "Русский"
+item_1/id = 1
+script = ExtResource("6_v86rl")
 
 [node name="Hotkeys" type="Panel" parent="." unique_id=140420181]
 visible = false
@@ -451,11 +532,14 @@ offset_top = -27.0
 offset_right = 1.0
 offset_bottom = -4.0
 
-[connection signal="pressed" from="Menu button" to="Menu panel" method="_enter_menu"]
-[connection signal="pressed" from="Menu panel/Cross" to="Menu panel" method="_exit_menu"]
-[connection signal="pressed" from="Menu panel/Buttons/Resume" to="Menu panel" method="_exit_menu"]
-[connection signal="pressed" from="Menu panel/Buttons/Options" to="Menu panel" method="_open_options"]
-[connection signal="pressed" from="Menu panel/Buttons/Hotkeys" to="Menu panel" method="_open_hotckeys"]
-[connection signal="pressed" from="Menu panel/Buttons/Quit" to="Menu panel" method="_quit"]
+[connection signal="pressed" from="MenuButton" to="MenuPanel" method="_enter_menu"]
+[connection signal="pressed" from="MenuPanel/Cross" to="MenuPanel" method="_exit_menu"]
+[connection signal="pressed" from="MenuPanel/Buttons/Resume" to="MenuPanel" method="_exit_menu"]
+[connection signal="pressed" from="MenuPanel/Buttons/Options" to="MenuPanel" method="_open_options"]
+[connection signal="pressed" from="MenuPanel/Buttons/Hotkeys" to="MenuPanel" method="_open_hotckeys"]
+[connection signal="pressed" from="MenuPanel/Buttons/Quit" to="MenuPanel" method="_quit"]
 [connection signal="pressed" from="Options/Cross" to="Options" method="_exit_options"]
+[connection signal="id_pressed" from="Options/ScrollContainer/Parameters/Resolution/MenuBar/Resolutions" to="Options" method="_on_resolution_selected"]
+[connection signal="id_pressed" from="Options/ScrollContainer/Parameters/Window mode/MenuBar/Window modes" to="Options" method="_on_window_mode_selected"]
+[connection signal="index_pressed" from="Options/ScrollContainer/Parameters/Language/MenuBar/Languages" to="Options/ScrollContainer/Parameters/Language/MenuBar/Languages" method="_on_language_selected"]
 [connection signal="pressed" from="Hotkeys/Cross" to="Hotkeys" method="_exit_hotkeys"]

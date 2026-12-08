@@ -47,7 +47,7 @@ func _process(delta: float) -> void:
 	RayCast.target_position = ray_direction*max_dist_raycast
 	var hit = RayCast.get_collider()
 	#print(RayCast.target_position, hit)
-	if Input.is_action_pressed("ЛКМ"):
-		print("ЛКМ")
+	if Input.is_action_pressed("LClick"):
+		print("LCLlick")
 	if Input.is_action_pressed("ESC"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

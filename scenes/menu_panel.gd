@@ -4,13 +4,13 @@ extends Panel
 func _enter_menu() -> void:
 	visible = 1
 	get_node("../Mask").visible = 1
-	get_node("../Menu button").visible = 0
+	get_node("../MenuButton").visible = 0
 
 
 func _exit_menu() -> void:
 	visible = 0
 	get_node("../Mask").visible = 0
-	get_node("../Menu button").visible = 1
+	get_node("../MenuButton").visible = 1
 
 
 func _quit() -> void:

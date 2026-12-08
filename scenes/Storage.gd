@@ -6,6 +6,17 @@ extends Node
 																		"Coil": Rect2(7,501,600,113),
 																		"Resitor": Rect2(7,651,600,110)}
 
+@export var resolutions: Array = [	Vector2i(640,480),Vector2i(800,600),
+																	Vector2i(1024,768),Vector2i(1128,634),
+																	Vector2i(1280,720),Vector2i(1280,1024),
+																	Vector2i(1366,768),Vector2i(1600,900),
+																	Vector2i(1680,1050),Vector2i(1760,990),
+																	Vector2i(1920,1080)]
+
+@export var window_modes: Dictionary = {"Windowed": DisplayServer.WINDOW_MODE_WINDOWED,
+																				"Fullscreen": DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN,
+																				"Borderless": DisplayServer.WINDOW_FLAG_BORDERLESS}
+
 # Нужно будет для создания большого аталаса текстур
 # Изучить .sid формат
 # const SAVE_PATH = "res://GlobalData.sid"
