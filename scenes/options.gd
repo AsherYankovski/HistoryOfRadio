@@ -15,7 +15,6 @@ func _on_resolution_selected(id: int) -> void:
 		get_window().content_scale_size = Storage.resolutions[id]
 	else:
 		get_window().size = Storage.resolutions[id]
-		get_window().content_scale_size = Storage.resolutions[id]
 
 
 func _on_window_mode_selected(id: int) -> void:

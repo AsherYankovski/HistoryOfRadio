@@ -182,7 +182,6 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_4ytvr")
 text = "Menu"
 
 [node name="MenuPanel" type="Panel" parent="." unique_id=1049247142]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.35
@@ -295,6 +294,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
 text = "Quit"
 
 [node name="Options" type="Panel" parent="." unique_id=388803739]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.15
