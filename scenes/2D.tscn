@@ -1,12 +1,11 @@
 [gd_scene format=3 uid="uid://bwaly2eew2ik4"]
 
-[ext_resource type="Script" uid="uid://hdbcrixh7onj" path="res://scenes/in_game_ui.gd" id="1_5ldle"]
-[ext_resource type="PackedScene" uid="uid://pstk2umbij7q" path="res://scenes/element.tscn" id="2_5ldle"]
+[ext_resource type="Script" uid="uid://hdbcrixh7onj" path="res://scenes/2D.gd" id="1_5ldle"]
 [ext_resource type="PackedScene" uid="uid://b1mcruu4apv0e" path="res://scenes/HscrollUI.tscn" id="3_5ldle"]
 [ext_resource type="PackedScene" uid="uid://oq637uty2w1p" path="res://scenes/Button.tscn" id="4_v2r2l"]
-[ext_resource type="PackedScene" uid="uid://c31qco33vtxtv" path="res://scenes/menu.tscn" id="5_i40s5"]
+[ext_resource type="PackedScene" uid="uid://c31qco33vtxtv" path="res://scenes/Menu.tscn" id="5_i40s5"]
 
-[node name="root" type="Control" unique_id=1493276269]
+[node name="2D" type="Control" unique_id=1493276269]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -16,11 +15,7 @@ grow_vertical = 2
 mouse_filter = 1
 script = ExtResource("1_5ldle")
 
-[node name="Preloader" type="ResourcePreloader" parent="." unique_id=1533720909]
-resources = [PackedStringArray("element"), [ExtResource("2_5ldle")]]
-
-[node name="Base" parent="." unique_id=965384807 instance=ExtResource("5_i40s5")]
-top_level = true
+[node name="Menu" parent="." unique_id=965384807 instance=ExtResource("5_i40s5")]
 layout_mode = 1
 
 [node name="Scroll" parent="." unique_id=558109074 instance=ExtResource("3_5ldle")]
@@ -37,4 +32,5 @@ offset_bottom = 854.69995
 toggle_mode = true
 Name = "Coil"
 
+[connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
 [connection signal="toggled" from="Button" to="." method="_on_button_toggled"]

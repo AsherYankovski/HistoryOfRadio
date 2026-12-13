@@ -13,10 +13,6 @@ func _exit_menu() -> void:
 	get_node("../MenuButton").visible = 1
 
 
-func _quit() -> void:
-	get_tree().quit()
-
-
 func _open_options() -> void:
 	get_node("../Options").visible = 1
 	visible = 0
@@ -25,3 +21,7 @@ func _open_options() -> void:
 func _open_hotckeys() -> void:
 	get_node("../Hotkeys").visible = 1
 	visible = 0
+
+
+func _quit() -> void:
+	get_tree().quit()

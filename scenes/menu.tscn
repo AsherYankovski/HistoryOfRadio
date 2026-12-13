@@ -1,12 +1,16 @@
 [gd_scene format=3 uid="uid://c31qco33vtxtv"]
 
-[ext_resource type="Script" uid="uid://bnfjv3brlxobq" path="res://scenes/menu_panel.gd" id="1_vjb58"]
-[ext_resource type="Texture2D" uid="uid://dsc5dfutj4pe1" path="res://assetes/Cross.png" id="2_vjb58"]
-[ext_resource type="Script" uid="uid://c8wbd7f35livy" path="res://scenes/options.gd" id="3_con2f"]
-[ext_resource type="Script" uid="uid://id7yx8llnrqq" path="res://scenes/resolutions.gd" id="4_4ytvr"]
-[ext_resource type="Script" uid="uid://dj30s3qmh1w0x" path="res://scenes/hotkeys.gd" id="4_mhnvy"]
-[ext_resource type="Script" uid="uid://d1ftmr0pmld1b" path="res://scenes/window_modes.gd" id="5_g3eks"]
-[ext_resource type="Script" uid="uid://bu71rgerumsdc" path="res://scenes/languages.gd" id="6_v86rl"]
+[ext_resource type="Script" uid="uid://ba0gxh40i73j7" path="res://scenes/menu.gd" id="1_1abgu"]
+[ext_resource type="Script" uid="uid://bnfjv3brlxobq" path="res://scenes/menu_panel.gd" id="1_aaywf"]
+[ext_resource type="Texture2D" uid="uid://dsc5dfutj4pe1" path="res://assetes/Cross.png" id="2_1abgu"]
+[ext_resource type="Script" uid="uid://c8wbd7f35livy" path="res://scenes/options.gd" id="3_yt8fu"]
+[ext_resource type="Script" uid="uid://id7yx8llnrqq" path="res://scenes/resolutions.gd" id="4_4umqm"]
+[ext_resource type="Script" uid="uid://d1ftmr0pmld1b" path="res://scenes/window_modes.gd" id="5_pp5m5"]
+[ext_resource type="Script" uid="uid://bu71rgerumsdc" path="res://scenes/languages.gd" id="6_el213"]
+[ext_resource type="Script" uid="uid://dj30s3qmh1w0x" path="res://scenes/hotkeys.gd" id="7_thu7x"]
+
+[sub_resource type="Theme" id="Theme_1abgu"]
+default_font_size = 40
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3eks"]
 bg_color = Color(0.9411765, 0.8235294, 0.15294118, 1)
@@ -134,7 +138,7 @@ corner_radius_top_right = 20
 corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 
-[node name="Base" type="Control" unique_id=965384807]
+[node name="Menu" type="Control" unique_id=965384807]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -144,6 +148,8 @@ grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 offset_transform_pivot_ratio = Vector2(0, 0.5)
 mouse_filter = 2
+theme = SubResource("Theme_1abgu")
+script = ExtResource("1_1abgu")
 
 [node name="Mask" type="Control" parent="." unique_id=866044622]
 visible = false
@@ -182,6 +188,7 @@ theme_override_styles/focus = SubResource("StyleBoxFlat_4ytvr")
 text = "Menu"
 
 [node name="MenuPanel" type="Panel" parent="." unique_id=1049247142]
+visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.35
@@ -191,7 +198,7 @@ anchor_bottom = 0.9
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rvnxw")
-script = ExtResource("1_vjb58")
+script = ExtResource("1_aaywf")
 
 [node name="Label" type="Label" parent="MenuPanel" unique_id=637390218]
 layout_mode = 1
@@ -221,7 +228,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_vjb58")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_con2f")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mhnvy")
 theme_override_styles/focus = SubResource("StyleBoxFlat_4ytvr")
-icon = ExtResource("2_vjb58")
+icon = ExtResource("2_1abgu")
 autowrap_mode = 2
 autowrap_trim_flags = 192
 
@@ -236,7 +243,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 2
-theme_override_constants/separation = 54
+theme_override_constants/separation = 30
 alignment = 1
 
 [node name="Resume" type="Button" parent="MenuPanel/Buttons" unique_id=1830130029]
@@ -280,6 +287,19 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
 text = "Hotkeys
 "
 
+[node name="MainMenu" type="Button" parent="MenuPanel/Buttons" unique_id=919826115]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.6929368, 0.15980001, 0.94, 1)
+theme_override_colors/font_focus_color = Color(0.5535202, 0.11840002, 0.74, 1)
+theme_override_colors/font_pressed_color = Color(0.40392014, 0.08640002, 0.54, 1)
+theme_override_colors/font_hover_color = Color(0.5535202, 0.11840002, 0.74, 1)
+theme_override_font_sizes/font_size = 56
+theme_override_styles/normal = SubResource("StyleBoxFlat_siwmb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_13sgg")
+theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
+text = "Main menu"
+
 [node name="Quit" type="Button" parent="MenuPanel/Buttons" unique_id=1499102219]
 layout_mode = 2
 size_flags_vertical = 3
@@ -294,7 +314,6 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
 text = "Quit"
 
 [node name="Options" type="Panel" parent="." unique_id=388803739]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.15
@@ -304,7 +323,7 @@ anchor_bottom = 0.9
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rvnxw")
-script = ExtResource("3_con2f")
+script = ExtResource("3_yt8fu")
 
 [node name="Label" type="Label" parent="Options" unique_id=932025554]
 layout_mode = 1
@@ -334,7 +353,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_vjb58")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_con2f")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mhnvy")
 theme_override_styles/focus = SubResource("StyleBoxFlat_4ytvr")
-icon = ExtResource("2_vjb58")
+icon = ExtResource("2_1abgu")
 autowrap_mode = 2
 autowrap_trim_flags = 192
 
@@ -346,10 +365,6 @@ anchor_left = 0.05
 anchor_top = 0.15
 anchor_right = 0.95
 anchor_bottom = 0.95
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
@@ -364,6 +379,8 @@ size_flags_vertical = 3
 theme_override_constants/separation = 40
 
 [node name="Resolution" type="MarginContainer" parent="Options/ScrollContainer/Parameters" unique_id=1018532317]
+custom_minimum_size = Vector2(0, 65)
+custom_maximum_size = Vector2(-1, 65)
 layout_mode = 2
 theme_override_constants/margin_right = 15
 
@@ -386,10 +403,12 @@ oversampling_override = 1.0
 size = Vector2i(168, 448)
 theme_override_font_sizes/font_size = 25
 allow_search = false
-script = ExtResource("4_4ytvr")
+script = ExtResource("4_4umqm")
 
 [node name="Window mode" type="MarginContainer" parent="Options/ScrollContainer/Parameters" unique_id=1657192477]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 65)
+custom_maximum_size = Vector2(-1, 65)
 layout_mode = 2
 theme_override_constants/margin_right = 15
 
@@ -419,9 +438,12 @@ item_1/text = "Borderless"
 item_1/id = 1
 item_2/text = "Fullscreen"
 item_2/id = 2
-script = ExtResource("5_g3eks")
+script = ExtResource("5_pp5m5")
 
 [node name="Language" type="MarginContainer" parent="Options/ScrollContainer/Parameters" unique_id=573112911]
+visible = false
+custom_minimum_size = Vector2(0, 65)
+custom_maximum_size = Vector2(-1, 65)
 layout_mode = 2
 theme_override_constants/margin_right = 15
 
@@ -450,7 +472,26 @@ item_0/checked = true
 item_0/id = 0
 item_1/text = "Русский"
 item_1/id = 1
-script = ExtResource("6_v86rl")
+script = ExtResource("6_el213")
+
+[node name="ConfigPath" type="MarginContainer" parent="Options/ScrollContainer/Parameters" unique_id=1504025340]
+custom_minimum_size = Vector2(0, 65)
+custom_maximum_size = Vector2(-1, 65)
+layout_mode = 2
+theme_override_constants/margin_right = 15
+
+[node name="Label" type="Label" parent="Options/ScrollContainer/Parameters/ConfigPath" unique_id=1890924543]
+layout_mode = 2
+text = "Config file directory"
+
+[node name="Path" type="LineEdit" parent="Options/ScrollContainer/Parameters/ConfigPath" unique_id=899178156]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "sapmle/config/file/path"
+expand_to_text_length = true
+emoji_menu_enabled = false
 
 [node name="Hotkeys" type="Panel" parent="." unique_id=140420181]
 visible = false
@@ -463,7 +504,7 @@ anchor_bottom = 0.9
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rvnxw")
-script = ExtResource("4_mhnvy")
+script = ExtResource("7_thu7x")
 
 [node name="Label" type="Label" parent="Hotkeys" unique_id=609655106]
 layout_mode = 1
@@ -493,7 +534,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_vjb58")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_con2f")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mhnvy")
 theme_override_styles/focus = SubResource("StyleBoxFlat_4ytvr")
-icon = ExtResource("2_vjb58")
+icon = ExtResource("2_1abgu")
 autowrap_mode = 2
 autowrap_trim_flags = 192
 
@@ -537,9 +578,11 @@ offset_bottom = -4.0
 [connection signal="pressed" from="MenuPanel/Buttons/Resume" to="MenuPanel" method="_exit_menu"]
 [connection signal="pressed" from="MenuPanel/Buttons/Options" to="MenuPanel" method="_open_options"]
 [connection signal="pressed" from="MenuPanel/Buttons/Hotkeys" to="MenuPanel" method="_open_hotckeys"]
+[connection signal="pressed" from="MenuPanel/Buttons/MainMenu" to="." method="_to_main_menu"]
 [connection signal="pressed" from="MenuPanel/Buttons/Quit" to="MenuPanel" method="_quit"]
 [connection signal="pressed" from="Options/Cross" to="Options" method="_exit_options"]
 [connection signal="id_pressed" from="Options/ScrollContainer/Parameters/Resolution/MenuBar/Resolutions" to="Options" method="_on_resolution_selected"]
 [connection signal="id_pressed" from="Options/ScrollContainer/Parameters/Window mode/MenuBar/Window modes" to="Options" method="_on_window_mode_selected"]
 [connection signal="index_pressed" from="Options/ScrollContainer/Parameters/Language/MenuBar/Languages" to="Options/ScrollContainer/Parameters/Language/MenuBar/Languages" method="_on_language_selected"]
+[connection signal="editing_toggled" from="Options/ScrollContainer/Parameters/ConfigPath/Path" to="Options" method="_on_configpath_changed"]
 [connection signal="pressed" from="Hotkeys/Cross" to="Hotkeys" method="_exit_hotkeys"]

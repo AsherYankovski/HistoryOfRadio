@@ -35,3 +35,20 @@ func _on_window_mode_selected(id: int) -> void:
 			get_window().borderless = !Storage.window_modes["Borderless"]
 			get_window().content_scale_size = window_size
 #			DisplayServer.window_set_size(window_size)
+
+
+func process_path(path: String) -> bool:
+	var result: int = 0
+	path = path.replace("\\","/")
+	if DirAccess.dir_exists_absolute(path) && DirAccess.open(path):
+		print("Directory exists and reachable")
+	else:
+		print("Hehe")
+	return result
+
+
+func _on_configpath_changed(toggled_on: bool) -> void:
+	if not toggled_on:
+		var dir_path: String = get_node("ScrollContainer/Parameters/ConfigPath/Path").text
+		process_path(dir_path)
+	pass # Replace with function body.

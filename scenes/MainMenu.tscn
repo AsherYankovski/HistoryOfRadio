@@ -1,8 +1,37 @@
 [gd_scene format=3 uid="uid://d1ae5ig1l73i8"]
 
 [ext_resource type="Texture2D" uid="uid://dxsl1k3ltw3tw" path="res://assetes/StartMenuBackground.png" id="1_yqorp"]
+[ext_resource type="Script" uid="uid://cjntlflhuccsk" path="res://scenes/main_menu.gd" id="2_0ykhv"]
 
-[node name="Control" type="TextureRect" unique_id=1245738496]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2wh52"]
+bg_color = Color(0.15294118, 0.15294118, 0.15294118, 0.60784316)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rvk68"]
+bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.60784316)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_11ouf"]
+bg_color = Color(0.050980393, 0.050980393, 0.050980393, 0.60784316)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="Theme" id="Theme_siwmb"]
+Button/font_sizes/font_size = 35
+Button/fonts/font = null
+Button/styles/hover = SubResource("StyleBoxFlat_2wh52")
+Button/styles/normal = SubResource("StyleBoxFlat_rvk68")
+Button/styles/pressed = SubResource("StyleBoxFlat_11ouf")
+
+[node name="MainMenu" type="TextureRect" unique_id=1245738496]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -11,8 +40,9 @@ grow_vertical = 2
 texture = ExtResource("1_yqorp")
 expand_mode = 1
 stretch_mode = 4
+script = ExtResource("2_0ykhv")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1581191060]
+[node name="Menu" type="VBoxContainer" parent="." unique_id=1581191060]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.4
@@ -22,24 +52,52 @@ anchor_bottom = 0.7
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
-theme_override_constants/separation = 30
+theme = SubResource("Theme_siwmb")
+theme_override_constants/separation = 20
 
-[node name="Button" type="Button" parent="VBoxContainer" unique_id=715176653]
+[node name="2D" type="Button" parent="Menu" unique_id=715176653]
 layout_mode = 2
 size_flags_vertical = 3
 text = "Start 2D"
 
-[node name="Button2" type="Button" parent="VBoxContainer" unique_id=1443182252]
+[node name="3D" type="Button" parent="Menu" unique_id=1443182252]
 layout_mode = 2
 size_flags_vertical = 3
 text = "Start 3D"
 
-[node name="Button3" type="Button" parent="VBoxContainer" unique_id=1089092031]
+[node name="Settings" type="Button" parent="Menu" unique_id=1089092031]
 layout_mode = 2
 size_flags_vertical = 3
 text = "Settings"
 
-[node name="Button4" type="Button" parent="VBoxContainer" unique_id=1015741824]
+[node name="Quit" type="Button" parent="Menu" unique_id=1015741824]
 layout_mode = 2
 size_flags_vertical = 3
 text = "Quit"
+
+[node name="PopupPanel" type="PopupPanel" parent="." unique_id=1470322103]
+oversampling_override = 1.0
+title = "Sample"
+
+[node name="Settings" type="ColorRect" parent="." unique_id=1551755127]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.15
+anchor_top = 0.15
+anchor_right = 0.85
+anchor_bottom = 0.85
+grow_horizontal = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+color = Color(0.101960786, 0.101960786, 0.101960786, 0.60784316)
+
+[node name="Label" type="Label" parent="Settings" unique_id=1313606549]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
+[connection signal="pressed" from="Menu/2D" to="." method="_on_2d"]
+[connection signal="pressed" from="Menu/3D" to="." method="_on_3d"]
+[connection signal="pressed" from="Menu/Settings" to="." method="_on_settings"]
+[connection signal="pressed" from="Menu/Quit" to="." method="_on_quit"]

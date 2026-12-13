@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://crnvh6ymk6u51"]
+
+[ext_resource type="PackedScene" uid="uid://bwaly2eew2ik4" path="res://scenes/2D.tscn" id="1_wk7x6"]
+[ext_resource type="PackedScene" uid="uid://pstk2umbij7q" path="res://scenes/Element.tscn" id="2_5yrpi"]
+[ext_resource type="PackedScene" uid="uid://d1ae5ig1l73i8" path="res://scenes/MainMenu.tscn" id="3_5yrpi"]
+
+[node name="ResourcePreloader" type="ResourcePreloader" unique_id=308909971]
+resources = [PackedStringArray("2D", "Element", "MainMenu"), [ExtResource("1_wk7x6"), ExtResource("2_5yrpi"), ExtResource("3_5yrpi")]]
