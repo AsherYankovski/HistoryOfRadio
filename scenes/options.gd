@@ -1,54 +1,66 @@
 extends Panel
 
 
+@onready var options_values: Dictionary = {"Resolution":Vector2i(1600,900),
+																					 "Window mode":"Windowed"}
+
+
+func save_configs() -> void:
+	var configs: ConfigFile = ConfigFile.new()
+	for i in options_values:
+		configs.set_value("Options",i,options_values[i])
+	if configs.save(Storage.save_file_path+"user.cfg"):
+		print("Couldn't save config file")
+
+
+func set_windowed_mode(resolution: Vector2i, content_scale: Vector2i) -> void:
+	get_window().mode = Storage.window_modes["Windowed"]
+	get_window().borderless = !Storage.window_modes["Borderless"]
+	get_window().size = resolution
+	get_window().content_scale_size = content_scale
+	
+	
+func set_borderless_mode(resolution: Vector2i, content_scale: Vector2i) -> void:
+	get_window().mode = Storage.window_modes["Windowed"]
+	get_window().borderless = Storage.window_modes["Borderless"]
+	get_window().size = resolution
+	get_window().content_scale_size = content_scale
+
+
+func set_fullscreen_mode(resolution: Vector2i) -> void:
+	get_window().mode = Storage.window_modes["Fullscreen"]
+	get_window().borderless = !Storage.window_modes["Borderless"]
+	get_window().content_scale_size = resolution
+
+
 func _ready() -> void:
 	pass
 
 
 func _exit_options() -> void:
+	save_configs()
 	visible = 0
 	get_node("../MenuPanel").visible = 1
 
 
 func _on_resolution_selected(id: int) -> void:
+	var selected_resolution = Storage.resolutions[id]
+	options_values["Resolution"] = selected_resolution
 	if get_window().mode == 4:
-		get_window().content_scale_size = Storage.resolutions[id]
+		get_window().content_scale_size = selected_resolution
 	else:
-		get_window().size = Storage.resolutions[id]
+		get_window().size = selected_resolution
 
 
 func _on_window_mode_selected(id: int) -> void:
-	var window_size: Vector2i = get_window().content_scale_size
-	match get_node("%Window mode/MenuBar").get_child(0).get_item_text(id):
+	var window_size: Vector2i = get_window().size
+	var content_scale: Vector2i = get_window().content_scale_size
+	var selected_mode: String = get_node("%Window mode/MenuBar").get_child(0).get_item_text(id)
+	options_values["Window mode"] = selected_mode
+	match selected_mode:
 		"Windowed":
-			get_window().mode = Storage.window_modes["Windowed"]
-			get_window().borderless = !Storage.window_modes["Borderless"]
-			get_window().size = window_size
-			get_window().content_scale_size = window_size
+			set_windowed_mode(window_size,content_scale)
 		"Borderless":
-			get_window().mode = Storage.window_modes["Windowed"]
-			get_window().borderless = Storage.window_modes["Borderless"]
-			get_window().size = window_size
-			get_window().content_scale_size = window_size
+			set_borderless_mode(window_size,content_scale)
 		"Fullscreen":
-			get_window().mode = Storage.window_modes["Fullscreen"]
-			get_window().borderless = !Storage.window_modes["Borderless"]
-			get_window().content_scale_size = window_size
-#			DisplayServer.window_set_size(window_size)
-
-
-func process_path(path: String) -> bool:
-	var result: int = 0
-	path = path.replace("\\","/")
-	if DirAccess.dir_exists_absolute(path) && DirAccess.open(path):
-		print("Directory exists and reachable")
-	else:
-		print("Hehe")
-	return result
-
-
-func _on_configpath_changed(toggled_on: bool) -> void:
-	if not toggled_on:
-		var dir_path: String = get_node("ScrollContainer/Parameters/ConfigPath/Path").text
-		process_path(dir_path)
-	pass # Replace with function body.
+			set_fullscreen_mode(window_size)

@@ -16,6 +16,7 @@ mouse_filter = 1
 script = ExtResource("1_5ldle")
 
 [node name="Menu" parent="." unique_id=965384807 instance=ExtResource("5_i40s5")]
+visible = false
 layout_mode = 1
 
 [node name="Scroll" parent="." unique_id=558109074 instance=ExtResource("3_5ldle")]

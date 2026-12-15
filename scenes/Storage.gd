@@ -1,4 +1,4 @@
-extends Node
+extends ResourcePreloader
 
 @export var textures: Dictionary = {"Element": Rect2(0,0,0,0),
 																		"Diode": Rect2(7,7,600,200),
@@ -16,6 +16,8 @@ extends Node
 @export var window_modes: Dictionary = {"Windowed": DisplayServer.WINDOW_MODE_WINDOWED,
 																				"Fullscreen": DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN,
 																				"Borderless": DisplayServer.WINDOW_FLAG_BORDERLESS}
+
+@export var save_file_path: String = "res://"
 
 # Нужно будет для создания большого аталаса текстур
 # Изучить .sid формат

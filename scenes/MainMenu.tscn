@@ -2,6 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://dxsl1k3ltw3tw" path="res://assetes/StartMenuBackground.png" id="1_yqorp"]
 [ext_resource type="Script" uid="uid://cjntlflhuccsk" path="res://scenes/main_menu.gd" id="2_0ykhv"]
+[ext_resource type="Script" uid="uid://c83dmt1dfxu6r" path="res://scenes/settings.gd" id="3_mipys"]
+[ext_resource type="Texture2D" uid="uid://dsc5dfutj4pe1" path="res://assetes/Cross.png" id="4_8a8k8"]
+[ext_resource type="Script" uid="uid://id7yx8llnrqq" path="res://scenes/resolutions.gd" id="5_7la6k"]
+[ext_resource type="Script" uid="uid://d1ftmr0pmld1b" path="res://scenes/window_modes.gd" id="6_2nypq"]
+[ext_resource type="Script" uid="uid://bu71rgerumsdc" path="res://scenes/languages.gd" id="7_bky6r"]
+[ext_resource type="Script" uid="uid://c5x810gkf6u4w" path="res://scenes/path.gd" id="8_l4mxc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2wh52"]
 bg_color = Color(0.15294118, 0.15294118, 0.15294118, 0.60784316)
@@ -30,6 +36,60 @@ Button/fonts/font = null
 Button/styles/hover = SubResource("StyleBoxFlat_2wh52")
 Button/styles/normal = SubResource("StyleBoxFlat_rvk68")
 Button/styles/pressed = SubResource("StyleBoxFlat_11ouf")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5faoh"]
+bg_color = Color(0.15294118, 0.6509804, 0.9411765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ptake"]
+bg_color = Color(0.9411765, 0.15294118, 0.4, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hubol"]
+bg_color = Color(0.9411765, 0.8235294, 0.15294118, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.9411765, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8vx4p"]
+bg_color = Color(0.7816919, 0.6820962, 0.11772015, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3279779, 0.7816919, 0.11772015, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tdapf"]
+bg_color = Color(0.857419, 0.7488091, 0.13335265, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.36264038, 0.857419, 0.13335265, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v41fp"]
+bg_color = Color(0.9411765, 0.8235294, 0.15294118, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.9411765, 0.15294118, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
 
 [node name="MainMenu" type="TextureRect" unique_id=1245738496]
 anchors_preset = 15
@@ -79,25 +139,213 @@ text = "Quit"
 oversampling_override = 1.0
 title = "Sample"
 
-[node name="Settings" type="ColorRect" parent="." unique_id=1551755127]
+[node name="Settings" type="Panel" parent="." unique_id=546302979]
 visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.15
-anchor_top = 0.15
+anchor_top = 0.1
 anchor_right = 0.85
-anchor_bottom = 0.85
+anchor_bottom = 0.9
 grow_horizontal = 2
-pivot_offset_ratio = Vector2(0.5, 0.5)
-color = Color(0.101960786, 0.101960786, 0.101960786, 0.60784316)
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5faoh")
+script = ExtResource("3_mipys")
 
-[node name="Label" type="Label" parent="Settings" unique_id=1313606549]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+[node name="Label" type="Label" parent="Settings" unique_id=1684638135]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.1
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.4, 0.9411765, 0.15294118, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_ptake")
+text = "Options"
+
+[node name="Cross" type="Button" parent="Settings" unique_id=475282648]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.05
+anchor_right = 1.0
+anchor_bottom = 0.05
+offset_right = -5.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(1, 0.5)
+theme_override_colors/icon_pressed_color = Color(0.83214575, 0.83214575, 0.83214575, 1)
+theme_override_colors/icon_hover_color = Color(0.9124393, 0.9124393, 0.9124393, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_hubol")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8vx4p")
+theme_override_styles/hover = SubResource("StyleBoxFlat_tdapf")
+theme_override_styles/focus = SubResource("StyleBoxFlat_v41fp")
+icon = ExtResource("4_8a8k8")
+autowrap_mode = 2
+autowrap_trim_flags = 192
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Settings" unique_id=709490046]
+clip_contents = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05
+anchor_top = 0.15
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+accessibility_region = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="Parameters" type="VBoxContainer" parent="Settings/ScrollContainer" unique_id=400676036]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 40
+
+[node name="Resolution" type="MarginContainer" parent="Settings/ScrollContainer/Parameters" unique_id=1260316717]
+custom_minimum_size = Vector2(0, 65)
+custom_maximum_size = Vector2(-1, 65)
+layout_mode = 2
+theme_override_constants/margin_right = 15
+
+[node name="Label" type="Label" parent="Settings/ScrollContainer/Parameters/Resolution" unique_id=1302336189]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 40
+text = "Resolution"
+vertical_alignment = 1
+
+[node name="MenuBar" type="MenuBar" parent="Settings/ScrollContainer/Parameters/Resolution" unique_id=1012542278]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 40
+start_index = 0
+language = "en"
+
+[node name="Resolutions" type="PopupMenu" parent="Settings/ScrollContainer/Parameters/Resolution/MenuBar" unique_id=777093714]
+oversampling_override = 1.0
+size = Vector2i(168, 448)
+theme_override_font_sizes/font_size = 25
+allow_search = false
+script = ExtResource("5_7la6k")
+
+[node name="Window mode" type="MarginContainer" parent="Settings/ScrollContainer/Parameters" unique_id=1765909290]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 65)
+custom_maximum_size = Vector2(-1, 65)
+layout_mode = 2
+theme_override_constants/margin_right = 15
+
+[node name="Label" type="Label" parent="Settings/ScrollContainer/Parameters/Window mode" unique_id=582455570]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 40
+text = "Windowed"
+vertical_alignment = 1
+
+[node name="MenuBar" type="MenuBar" parent="Settings/ScrollContainer/Parameters/Window mode" unique_id=685787636]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 40
+start_index = 0
+language = "en"
+
+[node name="Window modes" type="PopupMenu" parent="Settings/ScrollContainer/Parameters/Window mode/MenuBar" unique_id=9864608]
+oversampling_override = 1.0
+size = Vector2i(168, 448)
+theme_override_font_sizes/font_size = 25
+allow_search = false
+item_count = 3
+item_0/text = "Windowed"
+item_0/id = 0
+item_1/text = "Borderless"
+item_1/id = 1
+item_2/text = "Fullscreen"
+item_2/id = 2
+script = ExtResource("6_2nypq")
+
+[node name="Language" type="MarginContainer" parent="Settings/ScrollContainer/Parameters" unique_id=1233511125]
+visible = false
+custom_minimum_size = Vector2(0, 65)
+custom_maximum_size = Vector2(-1, 65)
+layout_mode = 2
+theme_override_constants/margin_right = 15
+
+[node name="Label" type="Label" parent="Settings/ScrollContainer/Parameters/Language" unique_id=1090673]
+layout_mode = 2
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 40
+text = "Language"
+vertical_alignment = 1
+
+[node name="MenuBar" type="MenuBar" parent="Settings/ScrollContainer/Parameters/Language" unique_id=395342482]
+layout_mode = 2
+size_flags_horizontal = 10
+theme_override_font_sizes/font_size = 40
+start_index = 0
+language = "en"
+
+[node name="Languages" type="PopupMenu" parent="Settings/ScrollContainer/Parameters/Language/MenuBar" unique_id=1574641159]
+oversampling_override = 1.0
+size = Vector2i(168, 448)
+theme_override_font_sizes/font_size = 25
+allow_search = false
+item_count = 2
+item_0/text = "English"
+item_0/checked = true
+item_0/id = 0
+item_1/text = "Русский"
+item_1/id = 1
+script = ExtResource("7_bky6r")
+
+[node name="ConfigPath" type="MarginContainer" parent="Settings/ScrollContainer/Parameters" unique_id=1831414486]
+custom_minimum_size = Vector2(0, 65)
+custom_maximum_size = Vector2(-1, 65)
+layout_mode = 2
+theme_override_constants/margin_right = 15
+
+[node name="Label" type="Label" parent="Settings/ScrollContainer/Parameters/ConfigPath" unique_id=266430657]
+layout_mode = 2
+text = "Config file directory"
+
+[node name="Path" type="VBoxContainer" parent="Settings/ScrollContainer/Parameters/ConfigPath" unique_id=1204603984]
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 0
+script = ExtResource("8_l4mxc")
+
+[node name="PathEdit" type="LineEdit" parent="Settings/ScrollContainer/Parameters/ConfigPath/Path" unique_id=1799393270]
+custom_minimum_size = Vector2(300, 40)
+custom_maximum_size = Vector2(500, 65)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_font_sizes/font_size = 30
+expand_to_text_length = true
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+virtual_keyboard_enabled = false
+virtual_keyboard_show_on_focus = false
+
+[node name="BottomText" type="Label" parent="Settings/ScrollContainer/Parameters/ConfigPath/Path" unique_id=1983726123]
+custom_minimum_size = Vector2(300, 0)
+custom_maximum_size = Vector2(500, 25)
+propagate_maximum_size = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 2
 
 [connection signal="tree_entered" from="." to="." method="_on_tree_entered"]
 [connection signal="pressed" from="Menu/2D" to="." method="_on_2d"]
 [connection signal="pressed" from="Menu/3D" to="." method="_on_3d"]
 [connection signal="pressed" from="Menu/Settings" to="." method="_on_settings"]
 [connection signal="pressed" from="Menu/Quit" to="." method="_on_quit"]
+[connection signal="pressed" from="Settings/Cross" to="Settings" method="_exit_options"]
+[connection signal="id_pressed" from="Settings/ScrollContainer/Parameters/Resolution/MenuBar/Resolutions" to="Settings" method="_on_resolution_selected"]
+[connection signal="id_pressed" from="Settings/ScrollContainer/Parameters/Window mode/MenuBar/Window modes" to="Settings" method="_on_window_mode_selected"]
+[connection signal="index_pressed" from="Settings/ScrollContainer/Parameters/Language/MenuBar/Languages" to="Settings/ScrollContainer/Parameters/Language/MenuBar/Languages" method="_on_language_selected"]
+[connection signal="editing_toggled" from="Settings/ScrollContainer/Parameters/ConfigPath/Path/PathEdit" to="Settings/ScrollContainer/Parameters/ConfigPath/Path" method="_on_editing_toggled"]
