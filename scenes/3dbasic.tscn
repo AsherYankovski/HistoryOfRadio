@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://b7ly75li1nwi2" path="res://scenes/menu_ui.tscn" id="4_svhal"]
 [ext_resource type="PackedScene" uid="uid://bvtg2ppcc6udn" path="res://scenes/panel.tscn" id="5_6devi"]
 [ext_resource type="PackedScene" uid="uid://hiqxp1cxb6v5" path="res://scenes/plate.tscn" id="6_fmb8q"]
+[ext_resource type="PackedScene" uid="uid://c31qco33vtxtv" path="res://scenes/menu.tscn" id="7_bxu7f"]
+[ext_resource type="Script" uid="uid://cofynmdxk7jpp" path="res://scenes/docking_blocks.gd" id="9_s52nl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_570bx"]
 
@@ -42,6 +44,9 @@ shadow_mesh = SubResource("ArrayMesh_mw0fh")
 [sub_resource type="BoxShape3D" id="BoxShape3D_rj2sv"]
 size = Vector3(2.0269775, 0.33935547, 1.7907715)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_052is"]
+size = Vector3(0.001, 0.29992676, 0.27294922)
+
 [node name="root" type="Node3D" unique_id=1728982531]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=98962173]
@@ -58,9 +63,6 @@ debug_shape_custom_color = Color(0.9490196, 0, 0, 1)
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1578636606]
 transform = Transform3D(0.74483585, 0, -0.6672478, 0.25940606, 0.92133474, 0.28957, 0.61475855, -0.38877022, 0.6862432, -2.135765, 1.3790748, 1.7441647)
 
-[node name="test3d" parent="." unique_id=33286147 instance=ExtResource("3_svhal")]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0.055280536, 0.61336505, -0.52665657)
-
 [node name="table" type="StaticBody3D" parent="." unique_id=502876965]
 
 [node name="Cube" type="MeshInstance3D" parent="table" unique_id=1723309900]
@@ -75,3 +77,18 @@ shape = SubResource("BoxShape3D_rj2sv")
 
 [node name="ResourcePreloader" type="ResourcePreloader" parent="." unique_id=1556930796]
 resources = [PackedStringArray("Base", "Block2", "Panel", "Plate"), [ExtResource("4_bxu7f"), ExtResource("3_svhal"), ExtResource("5_6devi"), ExtResource("6_fmb8q")]]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=838039265]
+
+[node name="menu" parent="CanvasLayer" unique_id=965384807 instance=ExtResource("7_bxu7f")]
+
+[node name="docking_blocks" type="CharacterBody3D" parent="." unique_id=675392562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1000, 0, 0)
+collision_layer = 2
+script = ExtResource("9_s52nl")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="docking_blocks" unique_id=1410124483]
+shape = SubResource("BoxShape3D_052is")
+
+[connection signal="child_entered_tree" from="docking_blocks" to="docking_blocks" method="_on_child_entered_tree"]
+[connection signal="child_exiting_tree" from="docking_blocks" to="docking_blocks" method="_on_child_exiting_tree"]
