@@ -12,6 +12,7 @@
 
 [sub_resource type="Theme" id="Theme_1abgu"]
 default_font_size = 40
+MarginContainer/constants/margin_right = 15
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g3eks"]
 bg_color = Color(0.9411765, 0.8235294, 0.15294118, 1)
@@ -103,7 +104,7 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 8
 corner_radius_bottom_left = 8
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_siwmb"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yt8fu"]
 bg_color = Color(0.94, 0.82156, 0.15040003, 1)
 border_width_left = 3
 border_width_top = 3
@@ -255,7 +256,7 @@ theme_override_colors/font_focus_color = Color(0.5535202, 0.11840002, 0.74, 1)
 theme_override_colors/font_pressed_color = Color(0.40392014, 0.08640002, 0.54, 1)
 theme_override_colors/font_hover_color = Color(0.5535202, 0.11840002, 0.74, 1)
 theme_override_font_sizes/font_size = 56
-theme_override_styles/normal = SubResource("StyleBoxFlat_siwmb")
+theme_override_styles/normal = SubResource("StyleBoxFlat_yt8fu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_13sgg")
 theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
 text = "Resume"
@@ -268,7 +269,7 @@ theme_override_colors/font_focus_color = Color(0.5535202, 0.11840002, 0.74, 1)
 theme_override_colors/font_pressed_color = Color(0.40392014, 0.08640002, 0.54, 1)
 theme_override_colors/font_hover_color = Color(0.5535202, 0.11840002, 0.74, 1)
 theme_override_font_sizes/font_size = 56
-theme_override_styles/normal = SubResource("StyleBoxFlat_siwmb")
+theme_override_styles/normal = SubResource("StyleBoxFlat_yt8fu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_13sgg")
 theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
 text = "Options
@@ -282,7 +283,7 @@ theme_override_colors/font_focus_color = Color(0.5535202, 0.11840002, 0.74, 1)
 theme_override_colors/font_pressed_color = Color(0.40392014, 0.08640002, 0.54, 1)
 theme_override_colors/font_hover_color = Color(0.5535202, 0.11840002, 0.74, 1)
 theme_override_font_sizes/font_size = 56
-theme_override_styles/normal = SubResource("StyleBoxFlat_siwmb")
+theme_override_styles/normal = SubResource("StyleBoxFlat_yt8fu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_13sgg")
 theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
 text = "Hotkeys
@@ -296,7 +297,7 @@ theme_override_colors/font_focus_color = Color(0.5535202, 0.11840002, 0.74, 1)
 theme_override_colors/font_pressed_color = Color(0.40392014, 0.08640002, 0.54, 1)
 theme_override_colors/font_hover_color = Color(0.5535202, 0.11840002, 0.74, 1)
 theme_override_font_sizes/font_size = 56
-theme_override_styles/normal = SubResource("StyleBoxFlat_siwmb")
+theme_override_styles/normal = SubResource("StyleBoxFlat_yt8fu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_13sgg")
 theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
 text = "Main menu"
@@ -309,7 +310,7 @@ theme_override_colors/font_focus_color = Color(0.5535202, 0.11840002, 0.74, 1)
 theme_override_colors/font_pressed_color = Color(0.40392014, 0.08640002, 0.54, 1)
 theme_override_colors/font_hover_color = Color(0.5535202, 0.11840002, 0.74, 1)
 theme_override_font_sizes/font_size = 56
-theme_override_styles/normal = SubResource("StyleBoxFlat_siwmb")
+theme_override_styles/normal = SubResource("StyleBoxFlat_yt8fu")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_13sgg")
 theme_override_styles/hover = SubResource("StyleBoxFlat_i6lef")
 text = "Quit"
@@ -442,6 +443,30 @@ item_2/text = "Fullscreen"
 item_2/id = 2
 script = ExtResource("5_pp5m5")
 
+[node name="AlwaysOnTop" type="MarginContainer" parent="Options/ScrollContainer/Parameters" unique_id=640753095]
+custom_minimum_size = Vector2(0, 65)
+layout_mode = 2
+theme_override_constants/margin_right = 15
+
+[node name="Label" type="Label" parent="Options/ScrollContainer/Parameters/AlwaysOnTop" unique_id=603348452]
+layout_mode = 2
+text = "Window always on top"
+
+[node name="CheckBox" type="Button" parent="Options/ScrollContainer/Parameters/AlwaysOnTop" unique_id=274498648]
+custom_minimum_size = Vector2(65, 65)
+custom_maximum_size = Vector2(65, 65)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_colors/icon_pressed_color = Color(0.83214575, 0.83214575, 0.83214575, 1)
+theme_override_colors/icon_hover_color = Color(0.9124393, 0.9124393, 0.9124393, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_vjb58")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_con2f")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mhnvy")
+theme_override_styles/focus = SubResource("StyleBoxFlat_4ytvr")
+toggle_mode = true
+icon_alignment = 1
+expand_icon = true
+
 [node name="Language" type="MarginContainer" parent="Options/ScrollContainer/Parameters" unique_id=573112911]
 visible = false
 custom_minimum_size = Vector2(0, 65)
@@ -515,7 +540,6 @@ theme_override_font_sizes/font_size = 10
 horizontal_alignment = 2
 
 [node name="Hotkeys" type="Panel" parent="." unique_id=140420181]
-visible = false
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.15
@@ -536,7 +560,7 @@ grow_horizontal = 2
 theme_override_colors/font_color = Color(0.4, 0.9411765, 0.15294118, 1)
 theme_override_font_sizes/font_size = 50
 theme_override_styles/normal = SubResource("StyleBoxFlat_yipa8")
-text = "Options"
+text = "Hotckeys"
 
 [node name="Cross" type="Button" parent="Hotkeys" unique_id=1909036763]
 layout_mode = 1
@@ -579,6 +603,79 @@ vertical_scroll_mode = 2
 
 [node name="Parameters" type="VBoxContainer" parent="Hotkeys/ScrollContainer" unique_id=749966463]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 30
+
+[node name="Diode" type="MarginContainer" parent="Hotkeys/ScrollContainer/Parameters" unique_id=1153706522]
+custom_minimum_size = Vector2(0, 65)
+custom_maximum_size = Vector2(-1, 65)
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_constants/margin_right = 15
+
+[node name="Label" type="Label" parent="Hotkeys/ScrollContainer/Parameters/Diode" unique_id=844855755]
+layout_mode = 2
+text = "Hotkey for diode buttons"
+
+[node name="diode_button" type="Button" parent="Hotkeys/ScrollContainer/Parameters/Diode" unique_id=426657627]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "D"
+
+[node name="Coil" type="MarginContainer" parent="Hotkeys/ScrollContainer/Parameters" unique_id=1532513383]
+custom_minimum_size = Vector2(0, 65)
+custom_maximum_size = Vector2(-1, 65)
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_constants/margin_right = 15
+
+[node name="Label" type="Label" parent="Hotkeys/ScrollContainer/Parameters/Coil" unique_id=1867023105]
+layout_mode = 2
+text = "Hotkey for coil buttons"
+
+[node name="coil_button" type="Button" parent="Hotkeys/ScrollContainer/Parameters/Coil" unique_id=1059545259]
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "C"
+
+[node name="Resistor" type="MarginContainer" parent="Hotkeys/ScrollContainer/Parameters" unique_id=831873005]
+custom_minimum_size = Vector2(0, 65)
+custom_maximum_size = Vector2(-1, 65)
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_constants/margin_right = 15
+
+[node name="Label" type="Label" parent="Hotkeys/ScrollContainer/Parameters/Resistor" unique_id=433039488]
+layout_mode = 2
+text = "Hotkey for resistor buttons"
+
+[node name="resistor_button" type="Button" parent="Hotkeys/ScrollContainer/Parameters/Resistor" unique_id=1286121373]
+custom_minimum_size = Vector2(130, 0)
+custom_maximum_size = Vector2(-1, 65)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "R"
+
+[node name="Capasitor" type="MarginContainer" parent="Hotkeys/ScrollContainer/Parameters" unique_id=183300449]
+custom_minimum_size = Vector2(0, 65)
+custom_maximum_size = Vector2(-1, 65)
+layout_mode = 2
+size_flags_vertical = 2
+theme_override_constants/margin_right = 15
+
+[node name="Label" type="Label" parent="Hotkeys/ScrollContainer/Parameters/Capasitor" unique_id=1862224280]
+layout_mode = 2
+text = "Hotkey for capasitor buttons"
+
+[node name="capasitor_button" type="Button" parent="Hotkeys/ScrollContainer/Parameters/Capasitor" unique_id=1591779792]
+custom_minimum_size = Vector2(130, 0)
+custom_maximum_size = Vector2(-1, 65)
+layout_mode = 2
+size_flags_horizontal = 8
+text = "S"
 
 [connection signal="pressed" from="MenuButton" to="MenuPanel" method="_enter_menu"]
 [connection signal="pressed" from="MenuPanel/Cross" to="MenuPanel" method="_exit_menu"]
@@ -590,6 +687,7 @@ layout_mode = 2
 [connection signal="pressed" from="Options/Cross" to="Options" method="_exit_options"]
 [connection signal="id_pressed" from="Options/ScrollContainer/Parameters/Resolution/MenuBar/Resolutions" to="Options" method="_on_resolution_selected"]
 [connection signal="id_pressed" from="Options/ScrollContainer/Parameters/Window mode/MenuBar/Window modes" to="Options" method="_on_window_mode_selected"]
+[connection signal="toggled" from="Options/ScrollContainer/Parameters/AlwaysOnTop/CheckBox" to="Options" method="_always_on_top_toggeled"]
 [connection signal="index_pressed" from="Options/ScrollContainer/Parameters/Language/MenuBar/Languages" to="Options/ScrollContainer/Parameters/Language/MenuBar/Languages" method="_on_language_selected"]
 [connection signal="editing_toggled" from="Options/ScrollContainer/Parameters/ConfigPath/Path/PathEdit" to="Options/ScrollContainer/Parameters/ConfigPath/Path" method="_on_editing_toggled"]
 [connection signal="pressed" from="Hotkeys/Cross" to="Hotkeys" method="_exit_hotkeys"]

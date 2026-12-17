@@ -64,3 +64,7 @@ func _on_window_mode_selected(id: int) -> void:
 			set_borderless_mode(window_size,content_scale)
 		"Fullscreen":
 			set_fullscreen_mode(window_size)
+
+
+func _always_on_top_toggeled(toggled_on: bool) -> void:
+	get_tree().root.always_on_top = toggled_on

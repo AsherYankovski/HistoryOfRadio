@@ -4,7 +4,7 @@ extends TextureRect
 func load_options(path: String) -> void:
 	var config = ConfigFile.new()
 
-	if config.load("path") != OK:
+	if config.load(path) != OK:
 		print("Error while loading file")
 		return
 
